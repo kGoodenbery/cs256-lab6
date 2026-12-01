@@ -1,3 +1,5 @@
+# this branch will add the ability to read and write processed data to/from files
+
 #   # STEP 1
 def parse_course_record(course_string):
     ''' Cleans up course data, splits it into four tokens, and converts the 'credit' token to integer.
