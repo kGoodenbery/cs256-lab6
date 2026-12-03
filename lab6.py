@@ -1,4 +1,5 @@
 # this branch will add the ability to read and write processed data to/from files
+import csv
 
 #   # STEP 1
 def parse_course_record(course_string):
@@ -24,7 +25,6 @@ def parse_course_record(course_string):
     course = {'code':tokens[0], 'name':tokens[1], 'credit':tokens[2], 'status':tokens[3]}
     # return course
     return course
-# testing detailed in main
 
 
 #   # STEP 2
@@ -53,11 +53,10 @@ def get_gen_ed_category(course_code, gen_ed_mapping):
         category = 'Uncategorized'
     
     return category
-# testing detailed in main
 
 
 #   # STEP 3
-def audit_credits(student_bins):
+def audit_credits(student_bins): # replaced hard-coded categories with the categories found in student_bins
     ''' Calculates total credits per Gen Ed category.
 
     Parameters:
@@ -71,15 +70,10 @@ def audit_credits(student_bins):
     # this docstring is a direct copy of the example in the 11/17 slides. i liked it a lot so im using it as a framework
 
     # initialize dict 'totals' with all category keys plus 'Uncategorized', all with value 0 for now
-    totals = {
-    "Creativity and Innovation": 0,
-    "Communication and Expression": 0,
-    "Equity, Diversity, and Inclusion": 0,
-    "Inquiry and Analysis": 0,
-    "Numerical Literacy": 0,
-    "Purposeful Learning": 0,
-    "Uncategorized": 0
-    }
+    totals = {}
+    for key in student_bins:
+        totals[key] = 0
+
     # nested for loops: outer loop goes through 'key in student_bin'
     for key in student_bins:
         # inner loop goes through 'cource in student_bin[key]' (to access the tuples)
@@ -87,11 +81,10 @@ def audit_credits(student_bins):
             # increment totals[key] by course[1] (totals and student_bin have matching key sets)
             totals[key] += course[1]
     return totals
-# testing detailed in main
 
 
 #   # STEP 4
-def bin_student_courses(transcript, gen_ed_mapping):
+def bin_student_courses(transcript, gen_ed_mapping): # replaced hard-coded categories with categories found in gen_ed_mapping
     ''' Parses a student transcript and sorts completed courses into their Gen Ed categories.
     
     Parameters:
@@ -107,15 +100,10 @@ def bin_student_courses(transcript, gen_ed_mapping):
     '''
 
     # initialize dictionary 'bins' with empty lists for all categories + "UNCATEGORIZED"
-    bins = {
-        "Creativity and Innovation": [],
-        "Communication and Expression": [],
-        "Equity, Diversity, and Inclusion": [],
-        "Inquiry and Analysis": [],
-        "Numerical Literacy": [],
-        "Purposeful Learning": [],
-        "Uncategorized": []
-    }
+    bins = {}
+    for key in gen_ed_mapping:
+        bins[key] = []
+
     # loop over transcript - for course in transcript:
     for course in transcript:
         # call parse_course_records(course), assign to 'record'
@@ -126,22 +114,19 @@ def bin_student_courses(transcript, gen_ed_mapping):
         if record['status'] == 'COMPLETED':
             bins[category].append((record['code'], record['credit']))
     return bins
-# testing detailed in main
 
-
-# step 5 is below in main()
 
 
 # MAIN FUNCTION
-def main():
+def old_main(): # lab 6 testing and original main program statement!
     # sample dictionary from the lab document, for initial testing of get_gen_ed_category and bin_student_courses
     sample_categories = {
-    "Creativity and Innovation": ["ART-133", "ART-291", "ENG-105", "GSWS-210", "MUS-330"],
-    "Communication and Expression": ["ARTH-204", "ARTH-205", "BA-450", "BI-130", "MUS-311"],
-    "Equity, Diversity, and Inclusion": ["ART-450", "ENG-214", "ES-220", "GSWS-312","MUS-205"],
-    "Inquiry and Analysis": ["GSWS-300", "ES-200", "ENG-280", "BI-101", "COMM-482"],
-    "Numerical Literacy": ["CS-200", "MTH-111", "CS-346", "STAT-243Z"],
-    "Purposeful Learning": ["WR-121Z","WR-122Z", "WR-123"]
+    "Creativity & Innovation (CI)": ["ART-133", "ART-291", "ENG-105", "GSWS-210", "MUS-330"],
+    "Communication & Expression (CE)": ["ARTH-204", "ARTH-205", "BA-450", "BI-130", "MUS-311"],
+    "Equity, Diversity, and Inclusion (EDI)": ["ART-450", "ENG-214", "ES-220", "GSWS-312","MUS-205"],
+    "Inquiry & Analysis (IA)": ["GSWS-300", "ES-200", "ENG-280", "BI-101", "COMM-482"],
+    "Numerical Literacy (NL)": ["CS-200", "MTH-111", "CS-346", "STAT-243Z"],
+    "Purposeful Learning (PL)": ["WR-121Z","WR-122Z", "WR-123"]
     }
     
 
@@ -166,13 +151,13 @@ def main():
 
     #   # Step 3 Testing
     # student_bins = { # hard-coded sample, pared down from the sample category dict
-    # "Creativity and Innovation": [("ART-133", 2), ("MUS-330", 4)],
-    # "Communication and Expression": [("ARTH-204", 3)],
-    # "Equity, Diversity, and Inclusion": [("GSWS-312", 4)],
-    # "Inquiry and Analysis": [("ENG-280", 2), ("COMM-482", 4)],
-    # "Numerical Literacy": [("CS-200", 4), ("CS-346", 4)],
-    # "Purposeful Learning": [("WR-121Z", 4)],
-    # "Uncategorized": [("CS-210", 2)]
+    # "Creativity & Innovation (CI)": [("ART-133", 2), ("MUS-330", 4)],
+    # "Communication & Expression (CE)": [("ARTH-204", 3)],
+    # "Equity, Diversity, and Inclusion (EDI)": [("GSWS-312", 4)],
+    # "Inquiry & Analysis (IA)": [("ENG-280", 2), ("COMM-482", 4)],
+    # "Numerical Literacy (NL)": [("CS-200", 4), ("CS-346", 4)],
+    # "Purposeful Learning (PL)": [("WR-121Z", 4)],
+    # "Uncategorized (N/A)": [("CS-210", 2)]
     # }
     # print(audit_credits(student_bins))
     # expected results: CI:6, CE:3, EDI:4, IA:6, NL:8, PL:4, UC:2
@@ -203,16 +188,16 @@ def main():
     #   # STEP 5: Final Pipeline Integration & Testing
     # define a larger dictionary of courses for 'gen_ed_categories'. (ill add another 4, 5 classes per category? should do for now)
     extended_categories = {
-    "Creativity and Innovation": ["ART-133", "ART-291", "ENG-105", "GSWS-210", "MUS-330",
+    "Creativity & Innovation (CI)": ["ART-133", "ART-291", "ENG-105", "GSWS-210", "MUS-330",
                                   "COMM-222", "CS-210", "ES-327", "SPAN-319", "TA-220"],
-    "Communication and Expression": ["ARTH-204", "ARTH-205", "BA-450", "BI-130", "MUS-311",
+    "Communication & Expression (CE)": ["ARTH-204", "ARTH-205", "BA-450", "BI-130", "MUS-311",
                                      "COMM-214", "COMM-330", "CS-310", "DCIN-200", "EMDA-202"],
-    "Equity, Diversity, and Inclusion": ["ART-450", "ENG-214", "ES-220", "GSWS-312","MUS-205",
+    "Equity, Diversity, and Inclusion (EDI)": ["ART-450", "ENG-214", "ES-220", "GSWS-312","MUS-205",
                                          "BI-468", "CCJ-231", "COMM-200", "GSWS-222", "MUS-206"],
-    "Inquiry and Analysis": ["GSWS-300", "ES-200", "ENG-280", "BI-101", "COMM-482",
+    "Inquiry & Analysis (IA)": ["GSWS-300", "ES-200", "ENG-280", "BI-101", "COMM-482",
                              "ARTH-346", "BA-483", "DCIN-201", "DCIN-362", "EMDA-250"],
-    "Numerical Literacy": ["CS-200", "MTH-111", "CS-346", "STAT-243Z", "BA-218", "CS-346", "ES-101", "MTH-212"],
-    "Purposeful Learning": ["WR-121Z","WR-122Z", "WR-123"] # oh thats literally all the PL classes
+    "Numerical Literacy (NL)": ["CS-200", "MTH-111", "CS-346", "STAT-243Z", "BA-218", "CS-346", "ES-101", "MTH-212"],
+    "Purposeful Learning (PL)": ["WR-121Z","WR-122Z", "WR-123"] # oh thats literally all the PL classes
     }
     # define a 'transcript' tuple with messy course strings
     # im leaving them all named after their categories instead of giving them real course names.
@@ -238,6 +223,10 @@ def main():
     # print that variable to check on it
     for key in final_credits:
         print(f"{key:33}: {final_credits[key]}")
+# NEW MAIN FUNCTION
+def main():
+    pass
+
 
 print()
 main()
