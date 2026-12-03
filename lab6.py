@@ -110,9 +110,12 @@ def bin_student_courses(transcript, gen_ed_mapping): # replaced hard-coded categ
         record = parse_course_record(course)
         # call get_gen_ed_category(record[code], gen_ed_mapping), assign to 'category'
         category = get_gen_ed_category(record['code'], gen_ed_mapping)
-        # if record['status'] == 'COMPLETED', append (record['code'], record['credits']) tuple to bins[category]
-        if record['status'] == 'COMPLETED':
-            bins[category].append((record['code'], record['credit']))
+
+        # revision: make (code, credit) tuple 'course', then append to bins ONLY if status is complete
+        #   AND the tuple does not already exist in the bin
+        course = (record['code'], record['credit'])
+        if record['status'] == 'COMPLETED' and course not in bins[category]:
+            bins[category].append(course)
     return bins
 
 
@@ -126,7 +129,8 @@ def old_main(): # lab 6 testing and original main program statement!
     "Equity, Diversity, and Inclusion (EDI)": ["ART-450", "ENG-214", "ES-220", "GSWS-312","MUS-205"],
     "Inquiry & Analysis (IA)": ["GSWS-300", "ES-200", "ENG-280", "BI-101", "COMM-482"],
     "Numerical Literacy (NL)": ["CS-200", "MTH-111", "CS-346", "STAT-243Z"],
-    "Purposeful Learning (PL)": ["WR-121Z","WR-122Z", "WR-123"]
+    "Purposeful Learning (PL)": ["WR-121Z","WR-122Z", "WR-123"],
+    "Uncategorized": []
     }
     
 
@@ -197,7 +201,8 @@ def old_main(): # lab 6 testing and original main program statement!
     "Inquiry & Analysis (IA)": ["GSWS-300", "ES-200", "ENG-280", "BI-101", "COMM-482",
                              "ARTH-346", "BA-483", "DCIN-201", "DCIN-362", "EMDA-250"],
     "Numerical Literacy (NL)": ["CS-200", "MTH-111", "CS-346", "STAT-243Z", "BA-218", "CS-346", "ES-101", "MTH-212"],
-    "Purposeful Learning (PL)": ["WR-121Z","WR-122Z", "WR-123"] # oh thats literally all the PL classes
+    "Purposeful Learning (PL)": ["WR-121Z","WR-122Z", "WR-123",], # oh thats literally all the PL classes
+    "Uncategorized": [] 
     }
     # define a 'transcript' tuple with messy course strings
     # im leaving them all named after their categories instead of giving them real course names.
@@ -207,7 +212,7 @@ def old_main(): # lab 6 testing and original main program statement!
                   "   BI-130, comm+expression I, 4, Completed    ",  "  ES-220, equ+div+incl I,  4, completed  ",
                   "CS-200, numerical literacy I  , 4, cOMPLETED ",   "   DCIN-201, inquiry+analysis I, 4, COMPLETED",
                   "WR-121z, Purposeful Learning I, 4, Completed",    "WR-122Z, purposeful learning II, 4, comPLETed",
-                  "Mus-101, Uncategorized I, 3, completed")
+                  "Mus-101, Uncategorized I, 3, completed", "Mus-101, Uncategorized I, 3, completed")
     # okay thats one per category plus one that isnt, 2 in PL, and an incomplete in CI
     
     # call bin_student_courses(trancript, extended_categories) and store the result in final_bins
@@ -229,5 +234,5 @@ def main():
 
 
 print()
-main()
+old_main()
 print()
