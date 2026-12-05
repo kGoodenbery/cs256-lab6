@@ -119,6 +119,67 @@ def bin_student_courses(transcript, gen_ed_mapping): # replaced hard-coded categ
     return bins
 
 
+#   # LAB 7 FUNCTIONS
+def read_gen_ed_mapping(filename):
+    '''Reads a tsv file and compiles a dictionary of gen ed categories and the courses they contain.
+
+    Parameters:
+      filename (str)
+
+    Returns:
+      gen_ed_dict (dict):
+        Keys: category name (str)
+        Values: list of tuples (course_code: str, credits: int)
+    '''
+
+    with open(filename, 'r') as file:
+        gen_ed_dict = {}
+        line_num = 0
+        for line in file.readlines():
+            # skip the first line
+            if line_num == 0:
+                line_num +=1
+                continue
+
+            # split line into a list by tab, assign to 'elements'
+            elements = line.split('\t')
+            course_code = []
+
+            # split elements[0] if needed, create 'prefix'
+            if '/' in elements[0]:
+                prefix = elements[0].split('/')
+            else:
+                prefix = [elements[0]]
+
+            # split elements[1] if needed, create 'number'
+            if '/' in elements[1]:
+                number = elements[1].split('/')
+            else:
+                number = [elements[1]]
+
+            # nested for loop to clean up prefixes and numbers, then join into proper codes
+            for i in prefix:
+                if '(' in i: # no existing examples but im covering my bases
+                    ind = i.find('(')
+                    i = i[:ind-1]
+                i = i.strip().upper()
+
+                for j in number:
+                    if '(' in j: # actual example that the above one is mirroring
+                        ind = j.find('(')
+                        j = j[:ind-1]
+                    j = j.strip().upper()
+                    code = (i + ' ' + j)
+                    course_code.append(code)
+
+            # populate dictionary with needed keys
+            key = elements[3]
+            if key not in gen_ed_dict:
+                gen_ed_dict[key] = []
+            gen_ed_dict[key] += course_code
+
+    return gen_ed_dict
+
 
 # MAIN FUNCTION
 def old_main(): # lab 6 testing and original main program statement!
@@ -230,9 +291,20 @@ def old_main(): # lab 6 testing and original main program statement!
         print(f"{key:33}: {final_credits[key]}")
 # NEW MAIN FUNCTION
 def main():
-    pass
+    if __name__ == '__main__': # don't run if imported, only if run directly
+
+        # LAB 7 TEST 1: read gen ed file
+        test = read_gen_ed_mapping('gen_ed_abridged.tsv')
+        for key in test:
+            print(key)
+            print(test[key])
+            print()
+
+
+
+        pass
 
 
 print()
-old_main()
+main()
 print()
