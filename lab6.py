@@ -225,6 +225,49 @@ def read_student_transcript(filename):
     return transcript
 
 
+def write_gen_ed_bins(student_id, course_bins):
+    '''Records the sorted transcript and credit totals in a file named by ID.
+
+    Parameters:
+      student_id (str)
+      course_bins (dict):
+        - Keys: category name (str),
+        - Values: list of tuples (course_code: str, credits: int)
+
+    returns None
+    '''
+
+    # set filename to student_id.txt
+    filename = student_id + '.txt'
+    # open filename in write mode, assign to 'file'
+    with open(filename, 'w') as file:
+        # assign 'b_line' with ('-' * 44), we'll use it a lot
+        b_line = ('-' * 44)
+        fill = '-' # because apparently it wont take {string:->44} but it will take a variable. (lots of potential for this later)
+
+        for key in course_bins:
+            # write an f-string containing the key, field width 44, right aligned, fill character '-', followed by a newline
+            category = f" {key}"
+            file.write(f"{category:{fill}>44}\n")
+            for course in course_bins[key]: # course will be formatted as a (code, credits) tuple
+                file.write(f"[{course[0]}, {course[1]} credits] \n")
+            # write b_line, followed by 2 newlines
+            file.write(b_line)
+            file.write('\n\n')
+
+        # assign total_credits with audit_credits(course_bins)
+        total_credits = audit_credits(course_bins)
+        # write an f-string containing 'Total Credits:', field width 44, right aligned, fill character '-', followed by a newline
+        file.write(f"{' Total Credits:':{fill}>44}\n")
+        for key in total_credits:
+            file.write (f"{key:>32}: {total_credits[key]}\n")
+        # write b_line, followed by newline
+        file.write(b_line)
+        file.write('\n')
+
+    pass
+
+
 # MAIN FUNCTION
 def old_main(): # lab 6 testing and original main program statement!
     # sample dictionary from the lab document, for initial testing of get_gen_ed_category and bin_student_courses
@@ -345,11 +388,19 @@ def main():
         #     print()
 
         # LAB 7 TEST 2: read student transcript file
-        test = read_student_transcript('student_abridged.tsv')
-        for item in test:
-            print(item)
-            print( parse_course_record(item) )
-            print()
+        # test = read_student_transcript('student_abridged.tsv')
+        # for item in test:
+        #     print(item)
+        #     print( parse_course_record(item) )
+        #     print()
+
+        # LAB 7 TEST 3: write results to new file
+        test_bins = {
+        "Communication & Expression (CE)": [("ARTH 205", 4), ("COMM 330", 4), ("SPAN 201", 4)],
+        "Equity, Diversity, and Inclusion (EDI)": [("BI 468", 4), ("MUS 205", 4)],
+        "Inquiry & Analysis (IA)": [("ARTH 450", 4), ("ES 102L", 2)]
+        }
+        write_gen_ed_bins("940-555", test_bins) # this time i really dont have to assign it to a variable lol
 
 
 
