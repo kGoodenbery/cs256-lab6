@@ -181,6 +181,50 @@ def read_gen_ed_mapping(filename):
     return gen_ed_dict
 
 
+def read_student_transcript(filename):
+    '''Reads a tsv file and converts it into a usable transcript.
+
+    Parameters:
+      filename (str)
+
+    Returns:
+      transcript (tuple of strings)
+    '''
+
+    # open filename and assign to 'file'
+    with open(filename, 'r') as file:
+        # create empty list and assign to 'transcript'
+        transcript = []
+        #use readlines and iterate over the file:
+        line_num = 0
+        for line in file.readlines():
+            # skip the first three lines (increment counter and continue)
+            if line_num < 3: # 0, 1, 2
+                line_num +=1
+                continue
+
+            # split along the tabs, assign to elements
+            elements = line.split('\t')
+            # if el[2] (column C) is blank, skip it (continue)
+            if elements[2] == '':
+                continue
+
+            # in el[2], find '-' and .replace it with a comma; assign to 'code_name'
+            code_name = elements[2].replace('-', ',')
+            # assign 'course' with [code_name, el[4], el[6]] # columns E and G
+            course = [code_name, elements[4], elements[6]]
+            # join 'course' into course_string using ','
+            course_string = ','.join(course) # why is it shaped like this???
+
+            # append course_string to 'transcript'
+            transcript.append(course_string)
+
+        # convert 'transcript' into tuple with tuple() function
+        transcript = tuple(transcript)
+
+    return transcript
+
+
 # MAIN FUNCTION
 def old_main(): # lab 6 testing and original main program statement!
     # sample dictionary from the lab document, for initial testing of get_gen_ed_category and bin_student_courses
@@ -294,10 +338,17 @@ def main():
     if __name__ == '__main__': # don't run if imported, only if run directly
 
         # LAB 7 TEST 1: read gen ed file
-        test = read_gen_ed_mapping('gen_ed_abridged.tsv')
-        for key in test:
-            print(key)
-            print(test[key])
+        # test = read_gen_ed_mapping('gen_ed_abridged.tsv')
+        # for key in test:
+        #     print(key)
+        #     print(test[key])
+        #     print()
+
+        # LAB 7 TEST 2: read student transcript file
+        test = read_student_transcript('student_abridged.tsv')
+        for item in test:
+            print(item)
+            print( parse_course_record(item) )
             print()
 
 
