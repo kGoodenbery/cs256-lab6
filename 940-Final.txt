@@ -1,0 +1,64 @@
+------------ Communication & Expression (CE)
+[CS 310, 4 credits] 
+[ES 103, 4 credits] 
+--------------------------------------------
+
+--------------- Creativity & Innovation (CI)
+[CS 210, 4 credits] 
+--------------------------------------------
+
+----- Equity, Diversity, and Inclusion (EDI)
+[SOAN 213, 3 credits] 
+--------------------------------------------
+
+-------------------- Inquiry & Analysis (IA)
+[EC 202, 4 credits] 
+--------------------------------------------
+
+-------------------- Numerical Literacy (NL)
+[CS 346, 4 credits] 
+[MTH 111Z, 4 credits] 
+[BA 420, 4 credits] 
+--------------------------------------------
+
+------------------- Purposeful Learning (PL)
+[WR 121Z, 3 credits] 
+[WR 122Z, 3 credits] 
+--------------------------------------------
+
+------------------------------ Uncategorized
+[MTH 243, 4 credits] 
+[CS 250, 4 credits] 
+[CS 256, 4 credits] 
+[MTH 251, 4 credits] 
+[CS 257, 4 credits] 
+[MTH 252, 4 credits] 
+[CS 259, 4 credits] 
+[MTH 112, 4 credits] 
+[CS 356, 4 credits] 
+[CS 360, 4 credits] 
+[CS 258, 4 credits] 
+[CS 336, 4 credits] 
+[CS 314, 4 credits] 
+[CS 391, 4 credits] 
+[EC 201, 4 credits] 
+[COMM LDT, 4 credits] 
+[CS 411, 4 credits] 
+[CS 418, 4 credits] 
+[CS 452, 4 credits] 
+[CS 457, 4 credits] 
+[CS 459, 4 credits] 
+[CS 333, 4 credits] 
+[CS 469, 4 credits] 
+[CS 470, 4 credits] 
+--------------------------------------------
+
+----------------------------- Total Credits:
+      Communication & Expression: 8
+         Creativity & Innovation: 4
+Equity, Diversity, and Inclusion: 3
+              Inquiry & Analysis: 4
+              Numerical Literacy: 12
+             Purposeful Learning: 6
+                     Uncategoriz: 96
+--------------------------------------------

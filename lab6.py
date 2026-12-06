@@ -103,6 +103,7 @@ def bin_student_courses(transcript, gen_ed_mapping): # replaced hard-coded categ
     bins = {}
     for key in gen_ed_mapping:
         bins[key] = []
+    bins['Uncategorized'] = []
 
     # loop over transcript - for course in transcript:
     for course in transcript:
@@ -260,7 +261,9 @@ def write_gen_ed_bins(student_id, course_bins):
         # write an f-string containing 'Total Credits:', field width 44, right aligned, fill character '-', followed by a newline
         file.write(f"{' Total Credits:':{fill}>44}\n")
         for key in total_credits:
-            file.write (f"{key:>32}: {total_credits[key]}\n")
+            ind = key.find('(')
+            category = key[:ind-1]
+            file.write (f"{category:>32}: {total_credits[key]}\n")
         # write b_line, followed by newline
         file.write(b_line)
         file.write('\n')
@@ -395,14 +398,43 @@ def main():
         #     print()
 
         # LAB 7 TEST 3: write results to new file
-        test_bins = {
-        "Communication & Expression (CE)": [("ARTH 205", 4), ("COMM 330", 4), ("SPAN 201", 4)],
-        "Equity, Diversity, and Inclusion (EDI)": [("BI 468", 4), ("MUS 205", 4)],
-        "Inquiry & Analysis (IA)": [("ARTH 450", 4), ("ES 102L", 2)]
-        }
-        write_gen_ed_bins("940-555", test_bins) # this time i really dont have to assign it to a variable lol
+        # test_bins = {
+        # "Communication & Expression (CE)": [("ARTH 205", 4), ("COMM 330", 4), ("SPAN 201", 4)],
+        # "Equity, Diversity, and Inclusion (EDI)": [("BI 468", 4), ("MUS 205", 4)],
+        # "Inquiry & Analysis (IA)": [("ARTH 450", 4), ("ES 102L", 2)]
+        # }
+        # write_gen_ed_bins("940-555", test_bins) # this time i really dont have to assign it to a variable lol
+
+        # ACTUAL PROGRAM
+        readme = '''
+        Welcome to the SOU Gen Ed Capacities Bin-Sorter. Please read the instructions completely.
+        This program takes .tsv (tab-separated value) files, in order to handle commas in course names.
+        Spreadsheets can and should be downloaded in this format.
+
+        Please ensure that the folder where the program is located contains an up-to-date copy of the Gen Ed
+        capacities spreadsheet, entitled "SOU_GenEd_Capacities.tsv". A course can have multiple prefixes and
+        course numbers, as long as they are separated by a '/' character. Course information provided inside
+        parentheses will be ignored.
+
+        The student transcript file being processed should also be within the program folder. File names are
+        case-sensitive and should contain the file extension (.tsv). Duplicate course-codes will not be
+        counted more than once. Unique courses that are not found in the Gen Ed file will be listed in
+        'Uncategorized'. Course codes missing a letter (e.g. 112 instead of 112z) are also 'Uncategorized'.
+
+        Processed data file will be named exactly after the provided student id. If a file of the same name
+        already exists, it will be overwritten.
 
 
+        '''
+
+        print(readme)
+        student_id = input("Enter the student ID:  ")
+        student_transcript = input("Enter the file name:  ")
+
+        gen_ed_map_data = read_gen_ed_mapping("SOU_GenEd_Capacities.tsv")
+        transcript_data = read_student_transcript(student_transcript)
+        final_bins = bin_student_courses(transcript_data, gen_ed_map_data)
+        write_gen_ed_bins(student_id, final_bins)
 
         pass
 
