@@ -381,64 +381,63 @@ def old_main(): # lab 6 testing and original main program statement!
         print(f"{key:33}: {final_credits[key]}")
 # NEW MAIN FUNCTION
 def main():
-    if __name__ == '__main__': # don't run if imported, only if run directly
-
-        # LAB 7 TEST 1: read gen ed file
-        # test = read_gen_ed_mapping('gen_ed_abridged.tsv')
-        # for key in test:
-        #     print(key)
-        #     print(test[key])
-        #     print()
-
-        # LAB 7 TEST 2: read student transcript file
-        # test = read_student_transcript('student_abridged.tsv')
-        # for item in test:
-        #     print(item)
-        #     print( parse_course_record(item) )
-        #     print()
-
-        # LAB 7 TEST 3: write results to new file
-        # test_bins = {
-        # "Communication & Expression (CE)": [("ARTH 205", 4), ("COMM 330", 4), ("SPAN 201", 4)],
-        # "Equity, Diversity, and Inclusion (EDI)": [("BI 468", 4), ("MUS 205", 4)],
-        # "Inquiry & Analysis (IA)": [("ARTH 450", 4), ("ES 102L", 2)]
-        # }
-        # write_gen_ed_bins("940-555", test_bins) # this time i really dont have to assign it to a variable lol
-
-        # ACTUAL PROGRAM
-        readme = '''
-        Welcome to the SOU Gen Ed Capacities Bin-Sorter. Please read the instructions completely.
-        This program takes .tsv (tab-separated value) files, in order to handle commas in course names.
-        Spreadsheets can and should be downloaded in this format.
-
-        Please ensure that the folder where the program is located contains an up-to-date copy of the Gen Ed
-        capacities spreadsheet, entitled "SOU_GenEd_Capacities.tsv". A course can have multiple prefixes and
-        course numbers, as long as they are separated by a '/' character. Course information provided inside
-        parentheses will be ignored.
-
-        The student transcript file being processed should also be within the program folder. File names are
-        case-sensitive and should contain the file extension (.tsv). Duplicate course-codes will not be
-        counted more than once. Unique courses that are not found in the Gen Ed file will be listed in
-        'Uncategorized'. Course codes missing a letter (e.g. 112 instead of 112z) are also 'Uncategorized'.
-
-        Processed data file will be named exactly after the provided student id. If a file of the same name
-        already exists, it will be overwritten.
 
 
-        '''
+    # LAB 7 TEST 1: read gen ed file
+    # test = read_gen_ed_mapping('gen_ed_abridged.tsv')
+    # for key in test:
+    #     print(key)
+    #     print(test[key])
+    #     print()
 
-        print(readme)
-        student_id = input("Enter the student ID:  ")
-        student_transcript = input("Enter the file name:  ")
+    # LAB 7 TEST 2: read student transcript file
+    # test = read_student_transcript('student_abridged.tsv')
+    # for item in test:
+    #     print(item)
+    #     print( parse_course_record(item) )
+    #     print()
 
-        gen_ed_map_data = read_gen_ed_mapping("SOU_GenEd_Capacities.tsv")
-        transcript_data = read_student_transcript(student_transcript)
-        final_bins = bin_student_courses(transcript_data, gen_ed_map_data)
-        write_gen_ed_bins(student_id, final_bins)
+    # LAB 7 TEST 3: write results to new file
+    # test_bins = {
+    # "Communication & Expression (CE)": [("ARTH 205", 4), ("COMM 330", 4), ("SPAN 201", 4)],
+    # "Equity, Diversity, and Inclusion (EDI)": [("BI 468", 4), ("MUS 205", 4)],
+    # "Inquiry & Analysis (IA)": [("ARTH 450", 4), ("ES 102L", 2)]
+    # }
+    # write_gen_ed_bins("940-555", test_bins) # this time i really dont have to assign it to a variable lol
 
-        pass
+    # ACTUAL PROGRAM
+    readme = '''
+    Welcome to the SOU Gen Ed Capacities Bin-Sorter. Please read the instructions completely.
+    This program takes .tsv (tab-separated value) files, in order to handle commas in course names.
+    Spreadsheets can and should be downloaded in this format.
+
+    Please ensure that the folder where the program is located contains an up-to-date copy of the Gen Ed
+    capacities spreadsheet, entitled "SOU_GenEd_Capacities.tsv". A course can have multiple prefixes and
+    course numbers, as long as they are separated by a '/' character. Course information provided inside
+    parentheses will be ignored.
+
+    The student transcript file being processed should also be within the program folder. File names are
+    case-sensitive and should contain the file extension (.tsv). Duplicate course-codes will not be
+    counted more than once. Unique courses that are not found in the Gen Ed file will be listed in
+    'Uncategorized'. Course codes missing a letter (e.g. 112 instead of 112z) are also 'Uncategorized'.
+
+    Processed data file will be named exactly after the provided student id. If a file of the same name
+    already exists, it will be overwritten.
 
 
-print()
-main()
-print()
+    '''
+
+    print(readme)
+    student_id = input("Enter the student ID:  ")
+    student_transcript = input("Enter the file name:  ")
+
+    gen_ed_map_data = read_gen_ed_mapping("SOU_GenEd_Capacities.tsv")
+    transcript_data = read_student_transcript(student_transcript)
+    final_bins = bin_student_courses(transcript_data, gen_ed_map_data)
+    write_gen_ed_bins(student_id, final_bins)
+
+
+if __name__ == '__main__': # don't run if imported, only if run directly
+    print()
+    main()
+    print()
